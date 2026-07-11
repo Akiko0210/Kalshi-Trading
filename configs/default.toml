@@ -1,0 +1,48 @@
+# dpbot configuration — defaults mirror the project plan; every one of
+# these is a measurement target, not a verdict (§9). Tune on replays.
+
+[strategy]
+target_jump_cents = 6        # TARGET_JUMP (§1a): absolute pp added to entry
+price_ceiling_cents = 98     # only enter when X + jump <= ceiling
+entry_threshold = 0.55       # calibrated danger_score that triggers entry
+exit_threshold = 0.35        # fizzle when the score decays below this...
+fizzle_grace_s = 4.0         # ...for this long
+signal_silence_s = 6.0       # or when perception stops emitting the signal
+max_hold_s = 45.0
+min_edge_margin_cents = 1
+fizzle_max_slip_cents = 3
+
+[gate]
+video_lag_s = 8.0            # MEASURED via `dpbot latency`, not guessed (§5)
+margin_s = 2.0
+max_jump_cents = 1.0
+burst_multiple = 3.0
+burst_min_contracts = 25
+normal_window_s = 300.0
+max_elevation_cents = 4.0
+max_spread_cents = 6
+max_chase_cents = 1.0
+
+[risk]
+max_contracts_per_trade = 20
+min_contracts_per_trade = 1
+size_score_floor = 0.55
+max_open_positions = 1
+max_daily_loss_cents = 5000  # $50 hard daily stop (Phase 4)
+max_trades_per_day = 30
+
+[fees]
+maker_fee_cents_per_contract = 0
+
+[market]
+# Demo by default (plan §7: test on demo-api.kalshi.co first).
+base_url = "https://demo-api.kalshi.co"
+ws_url = "wss://demo-api.kalshi.co/trade-api/ws/v2"
+tickers = []
+# key_id / private_key_path may also come from env:
+# KALSHI_KEY_ID, KALSHI_PRIVATE_KEY_PATH
+key_id = ""
+private_key_path = ""
+
+[market.ticker_by_team]
+# e.g. CRO = "KXWC26GAME-CRO"

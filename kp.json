@@ -1,0 +1,20 @@
+{
+  "image": {
+    "box_right_top": [
+      596,
+      254
+    ],
+    "goal_right_top": [
+      753,
+      262
+    ],
+    "goal_right_bottom": [
+      897,
+      292
+    ],
+    "box_right_bottom": [
+      885,
+      336
+    ]
+  }
+}
